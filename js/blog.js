@@ -14,7 +14,7 @@
   const GALLERY_JSON = 'data/gallery.json';
   const SITE_JSON = 'data/site.json';        // 公開URLなど（任意）
   const BUILT_JSON = 'data/_generated.json'; // tools/build.py が自動作成（静的ページの一覧）
-  const HOME_NEWS_LIMIT = 5, HOME_ALBUM_LIMIT = 6, HOME_FEATURED_LIMIT = 3;
+  const HOME_NEWS_LIMIT = 5, HOME_ACTIVITY_LIMIT = 3, HOME_ALBUM_LIMIT = 6, HOME_FEATURED_LIMIT = 3;
   const EXCERPT_LENGTH = 90;
 
   // ギャラリーの category（英語）→ 画面表示名。記事の category は日本語をそのまま書く
@@ -141,7 +141,14 @@
     <div class="gallery-cover">${img(g.cover, '', 'card-img')}<span class="photo-count">${g.photos.length}<small>枚</small></span></div>
     <div class="card-body"><div class="meta">${dateTag(g.date)}<span class="tag">${esc(g.catLabel)}</span></div>
     <h3><a class="post-card-link" href="${galleryUrl(g.id)}">${esc(g.title)}</a></h3>
-    ${g.description ? `<p>${esc(g.description)}</p>` : ''}<p class="post-children-count">${g.photos.length}枚の写真</p></div></article>`;
+    ${g.description ? `<p>${esc(g.description)}</p>` : ''}<p class="post-children-count">${g.photos.length}枚の写真</p>
+    <span class="read-more" aria-hidden="true">アルバムを見る ${ARROW}</span></div></article>`;
+
+  // トップ「最新活動」用カード。見た目は従来の活動カードと同じで、カード全体が記事へのリンク
+  const activityCard = p => `<article class="card post-card activity-link-card">${img(p.thumbnail, '', 'card-img')}
+    <div class="card-body"><div class="meta">${p.date ? `<time datetime="${esc(p.date)}">${fmtDate(p.date)}</time>` : ''}<span class="tag">${esc(p.category)}</span></div>
+    <h3><a class="post-card-link" href="${postUrl(p.id)}">${esc(p.title)}</a></h3><p>${esc(p.excerptText)}</p>
+    <span class="read-more" aria-hidden="true">続きを読む ${ARROW}</span></div></article>`;
 
   // パンくず（items: [[表示名, URL or null], ...]）。構造化データ（BreadcrumbList）も返す
   function breadcrumb(items) {
@@ -237,14 +244,22 @@
     const news = document.getElementById('news-list');
     const album = document.getElementById('latest-album');
     const feat = document.getElementById('featured');
-    if (news || feat) getPosts().then(({ list }) => {
+    const acts = document.getElementById('latest-activities');
+    if (news || feat || acts) Promise.all([getPosts(), getSiteConf()]).then(([{ list }, conf]) => {
       if (news) news.innerHTML = list.length ? `<ul class="news-list">${list.slice(0, HOME_NEWS_LIMIT).map(p =>
         `<li class="news-item${p.important ? ' is-important' : ''}">${dateTag(p.date)}${p.important ? '<span class="badge-important">重要</span>' : ''}<a class="news-title" href="${postUrl(p.id)}">${p.parent ? `<span class="news-parent">${esc(p.parent.title)}</span>` : ''}${esc(p.title)}</a></li>`).join('')}</ul>` : notice('お知らせはありません。');
+      // 最新活動：data/site.json の homeActivityCategories に含まれるカテゴリーの記事（未設定なら全記事）。
+      // 子記事をまとめる親記事は除き、実際のレポート記事を新しい順に表示
+      if (acts) {
+        const cats = Array.isArray(conf.homeActivityCategories) && conf.homeActivityCategories.length ? conf.homeActivityCategories : null;
+        const a = list.filter(p => !p.children.length && (!cats || cats.includes(p.category))).slice(0, HOME_ACTIVITY_LIMIT);
+        acts.innerHTML = a.length ? a.map(activityCard).join('') : notice('活動記事は準備中です。');
+      }
       if (feat) {
         const f = list.filter(p => p.featured).slice(0, HOME_FEATURED_LIMIT);
         feat.innerHTML = f.length ? f.map(p => postCard(p)).join('') : notice('注目記事は準備中です。');
       }
-    }).catch(err => { console.error(err); [news, feat].forEach(e => e && (e.innerHTML = loadError('news.json'))); });
+    }).catch(err => { console.error(err); [news, feat, acts].forEach(e => e && (e.innerHTML = loadError('news.json'))); });
     if (album) getGalleries().then(({ list }) => {
       album.innerHTML = list.slice(0, HOME_ALBUM_LIMIT).map(galleryCard).join('') || notice('写真は準備中です。');
     }).catch(err => { console.error(err); album.innerHTML = loadError('gallery.json'); });

@@ -194,3 +194,8 @@ a.tag:hover{color:#fff;background:var(--color-brand)}
 .post-card .card-img,.gallery-card .card-img,.child-thumb img,.gallery-link img,.post-lead img,.photo-grid img,.post-inline-img{height:auto}
 .gallery-link{align-items:center}
 .gallery-link>img{align-self:center}
+
+/* トップ「最新活動」・ギャラリーカード：カード全体リンク＋「続きを読む / アルバムを見る →」 */
+.activity-link-card .card-img{aspect-ratio:4/3}
+.activity-link-card:hover .read-more svg,.gallery-card:hover .read-more svg{transform:translateX(4px)}
+.gallery-card .card-body{flex:1}

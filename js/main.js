@@ -3,7 +3,7 @@
  *  1. 共通ヘッダー / フッター / ナビゲーション（メニュー変更は NAV だけ編集）
  *  2. 公式SNS（URL変更は SITE.sns だけ編集）
  *  3. ユーティリティ（JSON読込・描画・日付）
- *  4. トップページ自動更新（News / 最新活動 / 最新アルバム / 注目記事 / 公式SNS）
+ *  4. トップページ自動更新（公式SNS）※ News・最新活動・最新アルバム・注目記事は blog.js
  *  5. お問い合わせフォーム（mailto方式）・更新ガイドのコピーボタン
  * ※ 部員が日常の更新でこのファイルを触る必要はありません。
  */
@@ -37,7 +37,6 @@
     ['schedules.html', 'Schedules'], ['join.html', 'Join Us'], ['contact.html', 'Contact']
   ];
   const PLACEHOLDER = 'images/placeholder.svg';
-  const ACTIVITY_LIMIT = 3;
 
   /* ---------- ユーティリティ ---------- */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -135,9 +134,7 @@
     }
 
     // トップページ自動更新（要素がある場合のみ動作）
-    // News・最新アルバム・注目記事は blog.js が描画
-    render(document.getElementById('latest-activities'), 'data/activities.json',
-      d => [...d].sort(byDateDesc).slice(0, ACTIVITY_LIMIT).map(activityCard).join(''));
+    // News・最新活動・最新アルバム・注目記事は blog.js が描画（news.json / gallery.json から自動）
     const snsBox = document.getElementById('sns-cards');
     if (snsBox) snsBox.innerHTML = SITE.sns.map(s => snsLink(s, 'sns-card',
       `<span class="sns-badge">${ICONS[s.id]}</span><span><strong>${esc(s.label)}</strong><span>${esc(s.handle)} をフォロー</span></span>`)).join('');

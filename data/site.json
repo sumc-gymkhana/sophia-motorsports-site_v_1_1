@@ -1,4 +1,10 @@
 {
   "baseUrl": "https://sumc-gymkhana.com",
-  "note": "公開URL（末尾の / は付けない）。tools/build.py が sitemap.xml や記事ページのURLを作るときに使います。"
+  "note": "公開URL（末尾の / は付けない）。tools/build.py が sitemap.xml や記事ページのURLを作るときに使います。",
+  "homeActivityCategories": [
+    "大会結果",
+    "イベント",
+    "活動報告"
+  ],
+  "homeActivityNote": "トップの「最新活動」に表示する記事のカテゴリー（news.json の category）。空 [] にすると全記事から最新順に表示。"
 }

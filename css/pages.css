@@ -23,3 +23,5 @@
 .visit-mail span span{word-break:break-all}
 @media(max-width:767px){.visit-methods{padding:24px}.visit-methods .sns-card{padding:20px}}
 .contact-intro h2{font-size:clamp(34px,4vw,56px)}
+.contact-links{display:grid;gap:12px;margin-top:28px}
+.contact-links .sns-card{background:var(--color-white)}
