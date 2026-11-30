@@ -68,7 +68,7 @@
 ├─ tools/              build.py（SEO用ページ・sitemap.xml の自動作成）
 ├─ results.html        戦績
 ├─ schedules.html      活動予定
-├─ join.html           入部・見学案内
+├─ join.html           （廃止）contact.html への転送のみ
 ├─ contact.html        お問い合わせ
 ├─ how-to-update.html  部員向け更新ガイド（検索結果には出ない）
 ├─ sitemap.xml         検索エンジン向けのページ一覧
@@ -94,7 +94,7 @@
 | gallery-detail.html | イベントの写真一覧（拡大表示） | gallery.json |
 | results.html | 年度別の戦績 | results.json |
 | schedules.html | **今日以降の日付の活動**を自動表示 | activities.json |
-| join.html / contact.html | 入部案内 / お問い合わせ | （固定） |
+| contact.html | 入部案内・お問い合わせ（旧 Join Us を統合） | （固定） |
 
 ### 画像フォルダ
 | 置き場所 | 用途 |
@@ -359,6 +359,7 @@ Newsはブログ形式です。**`news.json` に1件書き足すだけ**で、�
 ```json
 {
   "title": "春の新歓走行会",
+  "newsId": "news.jsonの記事id（任意）",
   "date": "2027-04-15",
   "category": "Event",
   "image": "images/activities/shinkan.jpg",
@@ -369,8 +370,8 @@ Newsはブログ形式です。**`news.json` に1件書き足すだけ**で、�
 ### 自動で変わる場所
 | 場所 | 表示内容 |
 |---|---|
-| activities.html | すべての活動（新しい順） |
-| トップの最新活動 | 日付が新しい3件 |
+| activities.html | すべての活動（新しい順）。`newsId` を書くと、カードがその News 記事へのリンクになる |
+| トップの最新活動 | `news.json` から自動表示（対象カテゴリーは `data/site.json` の `homeActivityCategories`） |
 | **schedules.html（活動予定）** | **今日以降の日付**のものだけ。日付が過ぎると自動で消える |
 
 > 未来の予定を載せたいときも、**同じ形式で未来の日付**を書けば、活動予定に出ます。予定の写真がまだなくても、画像は代替表示になります。

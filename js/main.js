@@ -22,7 +22,7 @@
     name: '上智大学自動車部',
     en: 'Sophia Motorsports',
     address: 'Yotsuya, Tokyo',
-    email: 'info@example.com', // お問い合わせの送信先（要変更）
+    email: 'sumc.gymkhana@gmail.com', // お問い合わせの送信先
     message: '機械と向き合い、仲間と挑み、自分を越える。',
     logo: 'images/logos/上智ロゴ.jpg', // ロゴ画像。例 'images/logos/logo.svg'。空のままなら「S」マークを表示します
     gaId: '', // Google Analytics 4 の測定ID（例 'G-XXXXXXXXXX'）。空のままなら計測しません
@@ -34,7 +34,7 @@
   const NAV = [
     ['index.html', 'Home'], ['news.html', 'News'], ['about.html', 'About Us'], ['members.html', 'Members'], ['cars.html', 'Cars'],
     ['activities.html', 'Activities'], ['album.html', 'Gallery'], ['results.html', 'Results'],
-    ['schedules.html', 'Schedules'], ['join.html', 'Join Us'], ['contact.html', 'Contact']
+    ['schedules.html', 'Schedules'], ['contact.html', 'Contact']
   ];
   const PLACEHOLDER = 'images/placeholder.svg';
 

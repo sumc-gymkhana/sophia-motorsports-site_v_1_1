@@ -10,7 +10,7 @@
 @media(max-width:1024px){.explore-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:767px){.explore-grid{margin-top:40px;grid-template-columns:1fr}.explore-card{min-height:0}.explore-card .card-copy{padding-top:28px}}
 
-/* 見学案内 */
+/* 参加案内 */
 .visit-lead{margin-top:24px}
 .visit-lead p{margin:0 0 12px;color:var(--color-muted);font-size:15px;line-height:2}
 .visit-methods{padding:40px;background:var(--color-white);border-radius:var(--radius-card);box-shadow:0 20px 60px rgba(38,16,22,.08)}
@@ -25,3 +25,7 @@
 .contact-intro h2{font-size:clamp(34px,4vw,56px)}
 .contact-links{display:grid;gap:12px;margin-top:28px}
 .contact-links .sns-card{background:var(--color-white)}
+.join-flow{margin-top:72px}
+.join-flow-title{margin:0 0 20px;font-size:24px;letter-spacing:-.03em}
+.join-flow .check-list{margin-top:0}
+.contact-form{align-self:start}

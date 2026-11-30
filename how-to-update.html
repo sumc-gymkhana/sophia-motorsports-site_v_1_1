@@ -52,11 +52,12 @@
   &quot;description&quot;: &quot;練習用車両&quot;
 }</code></pre></section><section id="activities"><h2>3. 活動を追加する</h2><p>① 写真を <code>images/activities/</code> に入れる　② <code>data/activities.json</code> に1件追記する。日付は <code>YYYY-MM-DD</code>（半角）。</p><pre><code>{
   &quot;title&quot;: &quot;春の新歓走行会&quot;,
+  &quot;newsId&quot;: &quot;2027-shinkan&quot;,
   &quot;date&quot;: &quot;2027-04-15&quot;,
   &quot;category&quot;: &quot;Event&quot;,
   &quot;image&quot;: &quot;images/activities/shinkan.jpg&quot;,
   &quot;description&quot;: &quot;新入生向け体験走行会&quot;
-}</code></pre><div class="callout">今日より<strong>先の日付</strong>で登録すると、<a href="schedules.html">Schedules</a>（活動予定）に自動で表示されます。トップページには日付の新しい順に3件が表示されます。</div></section><section id="news"><h2>4. News（ブログ記事）を追加する</h2><p>① 写真を <code>images/news/記事ID/</code> に入れる　② <code>data/news.json</code> に1件追記する。一覧・記事ページ・トップのNews・検索・タグ・前後の記事・関連記事は<strong>すべて自動</strong>で作られます。</p><pre><code>{
+}</code></pre><div class="callout">今日より<strong>先の日付</strong>で登録すると、<a href="schedules.html">Schedules</a>（活動予定）に自動で表示されます。<code>newsId</code> に <code>news.json</code> の記事 <code>id</code> を書くと、Activitiesのカードからその記事へ移動できます（任意）。説明文は概要だけ短く書き、詳しい内容はNews記事に書きます。トップの「最新活動」は <code>news.json</code> から自動で表示されます。</div></section><section id="news"><h2>4. News（ブログ記事）を追加する</h2><p>① 写真を <code>images/news/記事ID/</code> に入れる　② <code>data/news.json</code> に1件追記する。一覧・記事ページ・トップのNews・検索・タグ・前後の記事・関連記事は<strong>すべて自動</strong>で作られます。</p><pre><code>{
   "id": "2026-all-japan-gymkhana",
   "title": "全日本ジムカーナ参戦記",
   "date": "2026-11-20",
