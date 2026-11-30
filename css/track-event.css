@@ -1,0 +1,42 @@
+/* track-event.css — 走行会ページ専用（色・角丸・カードは style.css / blog.css を利用） */
+.event-status{padding:3px 14px;border-radius:999px;font-size:12px;font-weight:700}
+.event-status.is-open{color:#fff;background:var(--color-brand)}
+.event-status.is-soon{color:var(--color-brand-dark);background:var(--color-brand-soft)}
+.event-status.is-closed{color:#fff;background:#6b6467}
+.event-card .card-img{aspect-ratio:4/3}
+.event-mini{display:grid;gap:4px;margin:0;font-size:13px;line-height:1.7}
+.event-mini>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px}
+.event-mini dt{color:var(--color-muted)}.event-mini dd{margin:0;font-weight:600}
+
+.event-article,.event-entry{max-width:960px;margin-inline:auto}
+.event-section+.event-section{margin-top:56px}
+.event-table{margin:0;border-top:1px solid var(--color-line)}
+.event-table>div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;padding:16px 4px;border-bottom:1px solid var(--color-line);font-size:15px;line-height:1.9}
+.event-table dt{color:var(--color-muted);font-weight:700}
+.event-table dd{margin:0;overflow-wrap:anywhere}.event-table small{color:var(--color-muted)}
+.event-links{display:flex;flex-wrap:wrap;gap:0 24px}.event-links .text-link{margin-top:10px;padding-bottom:4px;font-size:13px}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.plan-card{padding:24px;background:var(--color-surface);border-radius:var(--radius-card)}
+.plan-card h3{margin:0 0 8px;font-size:17px}
+.plan-card p{margin:10px 0 0;color:var(--color-muted);font-size:13px;line-height:1.9}
+.plan-card .plan-fee{margin:0 0 10px;color:var(--color-brand);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.plan-fee small{color:var(--color-muted);font-size:12px;font-weight:600;letter-spacing:0}
+.event-schedule,.event-notes{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.9}
+.event-schedule li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:10px 4px;border-bottom:1px dashed var(--color-line)}
+.event-schedule strong{color:var(--color-brand)}
+.event-notes li{position:relative;padding:4px 0 4px 20px}.event-notes li::before{content:"";position:absolute;left:4px;top:17px;width:6px;height:6px;background:var(--color-brand);border-radius:50%}
+
+/* ページ最下部の応募フォーム */
+.event-entry{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:40px;padding:40px 48px;color:#fff;background:var(--color-brand);border-radius:var(--radius-card)}
+.section .event-entry h2{margin:0 0 8px;font-size:28px;line-height:1.4;letter-spacing:-.02em}
+.event-entry p{margin:0;color:rgba(255,255,255,.85);font-size:14px;line-height:1.9}
+.event-entry .eyebrow{margin-bottom:8px;color:rgba(255,255,255,.7)}
+.event-entry .button{flex:0 0 auto}
+.event-entry-closed{flex:0 0 auto;padding:12px 28px;border:1px solid rgba(255,255,255,.5);border-radius:999px;font-size:14px;font-weight:700}
+@media(max-width:767px){
+  .event-table>div{grid-template-columns:1fr;gap:2px}
+  .event-schedule li{grid-template-columns:84px minmax(0,1fr)}
+  .event-entry{flex-direction:column;align-items:stretch;gap:24px;padding:32px 24px}
+  .event-entry-closed{text-align:center}
+}
+#event-list .group-title{margin-bottom:24px}

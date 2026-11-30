@@ -181,7 +181,7 @@
   // 静的ページ（tools/build.py で生成）があればそちらを正規URLにする
   async function canonicalFor(kind, id) {
     const built = await getBuilt();
-    return (built[kind] || []).includes(id) ? `${kind}/${encodeURIComponent(id)}.html` : (kind === 'news' ? postUrl(id) : galleryUrl(id));
+    return (built[kind] || []).includes(id) ? `${kind}/${encodeURIComponent(id)}.html` : ({ news: postUrl, gallery: galleryUrl, 'track-event': i => `track-event-detail.html?${q('id', i)}` })[kind](id);
   }
 
   /* ---------- ライトボックス（写真の拡大表示） ---------- */

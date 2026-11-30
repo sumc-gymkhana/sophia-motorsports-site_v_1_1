@@ -1,0 +1,45 @@
+[
+  {
+    "id": "sample-track-event",
+    "draft": true,
+    "title": "【記入例】SUMC走行会",
+    "date": "2027-01-01",
+    "endDate": "",
+    "time": "8:00〜16:00（予定）",
+    "openDate": "",
+    "deadline": "2026-12-20",
+    "status": "",
+    "venue": {
+      "name": "会場名",
+      "address": "会場の住所",
+      "url": "",
+      "mapUrl": ""
+    },
+    "summary": "一覧に表示される短い紹介文",
+    "image": "",
+    "cars": 20,
+    "people": 40,
+    "target": "例：普通免許をお持ちの方",
+    "plans": [
+      { "name": "1台1名", "fee": 10000, "unit": "1台", "people": 1, "limit": 10, "note": "1人で1台を使用" },
+      { "name": "2名で1台", "fee": 12000, "unit": "1台", "people": 2, "limit": 10, "note": "2名で交代しながら走行" },
+      { "name": "同乗・観覧のみ", "fee": 0, "unit": "1名", "people": "制限なし", "note": "運転しない方" }
+    ],
+    "details": [
+      { "label": "持ち物", "value": "ヘルメット、グローブ、長袖・長ズボン" }
+    ],
+    "schedule": [
+      { "time": "8:00", "text": "ゲートオープン・受付" },
+      { "time": "9:00", "text": "走行開始" }
+    ],
+    "content": [
+      "走行会の概要を段落ごとに書きます。",
+      "News記事と同じ書き方（## 見出し、**太字**、[リンク](https://example.com) など）が使えます。"
+    ],
+    "notes": [
+      "注意事項を1つずつ書きます。"
+    ],
+    "formUrl": "",
+    "formLabel": ""
+  }
+]

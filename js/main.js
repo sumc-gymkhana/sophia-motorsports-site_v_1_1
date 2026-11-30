@@ -4,7 +4,7 @@
  *  2. 公式SNS（URL変更は SITE.sns だけ編集）
  *  3. ユーティリティ（JSON読込・描画・日付）
  *  4. トップページ自動更新（公式SNS）※ News・最新活動・最新アルバム・注目記事は blog.js
- *  5. お問い合わせフォーム（mailto方式）・更新ガイドのコピーボタン
+ *  5. お問い合わせフォーム（mailto方式）
  * ※ 部員が日常の更新でこのファイルを触る必要はありません。
  */
 (() => {
@@ -33,7 +33,7 @@
   };
   const NAV = [
     ['index.html', 'Home'], ['news.html', 'News'], ['about.html', 'About Us'], ['members.html', 'Members'], ['cars.html', 'Cars'],
-    ['activities.html', 'Activities'], ['album.html', 'Gallery'], ['results.html', 'Results'],
+    ['activities.html', 'Activities'], ['track-event.html', 'Track Event'], ['album.html', 'Gallery'], ['results.html', 'Results'],
     ['schedules.html', 'Schedules'], ['contact.html', 'Contact']
   ];
   const PLACEHOLDER = 'images/placeholder.svg';
@@ -130,7 +130,7 @@
         <div class="footer-sns">${SITE.sns.map(s => snsLink(s, 'sns-icon', ICONS[s.id])).join('')}</div></div>
         <nav class="footer-nav" aria-label="フッターナビゲーション">${navLinks}</nav></div>
         <div class="footer-bottom"><p>${SITE.address}</p>
-        <p class="footer-links"><a href="how-to-update.html">更新ガイド（部員用）</a><span>© ${new Date().getFullYear()} ${SITE.name}</span></p></div></div>`;
+        <p class="footer-links"><span>© ${new Date().getFullYear()} ${SITE.name}</span></p></div></div>`;
     }
 
     // トップページ自動更新（要素がある場合のみ動作）
@@ -146,18 +146,6 @@
       const v = Object.fromEntries(new FormData(form));
       const body = `お名前: ${v.name}\nメール: ${v.email}\n学年: ${v.year}\n\n${v.message}`;
       location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('【Webサイトより】お問い合わせ')}&body=${encodeURIComponent(body)}`;
-    });
-
-    // 更新ガイド: コード例にコピーボタンを付ける
-    document.querySelectorAll('.howto-body pre').forEach(pre => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'copy-btn'; b.textContent = 'コピー';
-      b.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'コピーしました'; }
-        catch { b.textContent = '選択してコピーしてください'; }
-        setTimeout(() => (b.textContent = 'コピー'), 2000);
-      });
-      pre.appendChild(b);
     });
   });
 })();

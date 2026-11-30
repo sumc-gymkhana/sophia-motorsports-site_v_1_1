@@ -1,0 +1,12 @@
+# 管理用ファイルを公開しないための設定（さくらのレンタルサーバ / Apache）
+# 注意: Options などの命令はサーバー側で禁止されており、書くと全ページが500エラーになります。
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# .git フォルダ、.gitignore など
+RewriteRule (^|/)\.git - [F,L]
+# tools フォルダと「写真管理用」フォルダ
+RewriteRule ^tools(/|$) - [F,L]
+RewriteRule ^\xE5\x86\x99\xE7\x9C\x9F\xE7\xAE\xA1\xE7\x90\x86\xE7\x94\xA8(/|$) - [F,L]
+# マニュアル・スクリプト・バックアップ類
+RewriteRule \.(md|py|bat|sh|bak|log|sql|zip)$ - [F,L,NC]
+</IfModule>
