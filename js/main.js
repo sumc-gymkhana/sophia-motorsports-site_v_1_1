@@ -1,6 +1,6 @@
 /**
  * main.js — 全ページ共通
- *  1. 共通ヘッダー / フッター / ナビゲーション（メニュー変更は NAV だけ編集）
+ *  1. 共通ヘッダー / フッター / ナビゲーション（メニュー変更は NAV だけ編集。並び順もここで決まる）
  *  2. 公式SNS（URL変更は SITE.sns だけ編集）
  *  3. ユーティリティ（JSON読込・描画・日付）
  *  4. トップページ自動更新（公式SNS）※ News・最新活動・最新アルバム・注目記事は blog.js
@@ -32,9 +32,9 @@
     ]
   };
   const NAV = [
-    ['index.html', 'Home'], ['news.html', 'News'], ['about.html', 'About Us'], ['members.html', 'Members'], ['cars.html', 'Cars'],
-    ['activities.html', 'Activities'], ['track-event.html', 'Track Event'], ['album.html', 'Gallery'], ['results.html', 'Results'],
-    ['schedules.html', 'Schedules'], ['contact.html', 'Contact']
+    ['index.html', 'Home'], ['about.html', 'About Us'], ['news.html', 'News'], ['album.html', 'Gallery'],
+    ['activities.html', 'Activities'], ['track-event.html', 'Track Event'], ['cars.html', 'Cars'], ['members.html', 'Members'],
+    ['results.html', 'Results'], ['schedules.html', 'Schedules'], ['contact.html', 'Contact']
   ];
   const PLACEHOLDER = 'images/placeholder.svg';
 
@@ -98,27 +98,74 @@
     const brand = `<a class="brand" href="index.html" aria-label="${SITE.name} ホーム"><span class="brand-mark" aria-hidden="true">${SITE.logo ? `<img class="brand-logo" src="${esc(SITE.logo)}" alt="">` : 'S'}</span>
       <span class="brand-copy"><strong>${SITE.en}</strong><span>${SITE.name}</span></span></a>`;
 
-    // ヘッダー（SNSアイコン付き）
+    // ヘッダー：PC・スマホ共通の「MENU」ボタン＋右からスライドするメニュー
     const header = document.getElementById('site-header');
     if (header) {
       header.className = 'site-header';
+      const items = NAV.map(([h, l], i) => {
+        const ext = /^https?:\/\//.test(h);
+        return `<li style="--i:${i}"><a href="${h}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}${!ext && h === here ? ' aria-current="page"' : ''}>
+          <span class="site-menu-no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="site-menu-label">${l}</span></a></li>`;
+      }).join('');
       header.innerHTML = `<div class="header-inner">${brand}<div class="header-right">
-        <nav class="navigation" id="main-navigation" aria-label="メインナビゲーション">${navLinks}</nav>
         <div class="header-sns">${SITE.sns.map(s => snsLink(s, 'sns-icon', ICONS[s.id])).join('')}</div>
-        <button class="menu-button" type="button" aria-label="メニューを開く" aria-controls="main-navigation" aria-expanded="false">
-          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-          <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>`;
-      const btn = header.querySelector('.menu-button'), nav = header.querySelector('.navigation');
+        <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="メニューを開く">
+          <span class="menu-toggle-text" aria-hidden="true"><span>MENU</span><span>CLOSE</span></span>
+          <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span></button></div></div>
+        <div class="site-menu-backdrop" aria-hidden="true"></div>
+        <nav class="site-menu" id="site-menu" aria-label="メインメニュー" hidden>
+          <ul class="site-menu-list">${items}</ul>
+          <div class="site-menu-foot" style="--i:${NAV.length}"><p>${SITE.name}</p><div class="site-menu-sns">${SITE.sns.map(s => snsLink(s, 'sns-icon', ICONS[s.id])).join('')}</div></div>
+        </nav>`;
+
+      const btn = header.querySelector('.menu-toggle'), menu = header.querySelector('.site-menu');
+      const backdrop = header.querySelector('.site-menu-backdrop');
+      const outside = () => [document.getElementById('main-content'), document.getElementById('site-footer'), header.querySelector('.brand'), header.querySelector('.header-sns')].filter(Boolean);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let closeTimer;
       const setMenu = open => {
+        if (open === header.classList.contains('menu-is-open')) return;
+        clearTimeout(closeTimer);
         btn.setAttribute('aria-expanded', open);
         btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-        nav.classList.toggle('is-open', open);
+        // スクロールバーが消えた分の幅を補って、背景のガタつきを防ぐ
+        document.documentElement.style.setProperty('--scrollbar', `${window.innerWidth - document.documentElement.clientWidth}px`);
         document.body.classList.toggle('menu-open', open);
+        outside().forEach(el => (el.inert = open)); // メニューの外はキーボード操作の対象外に
+        if (open) {
+          menu.hidden = false;
+          void menu.offsetWidth; // 表示してからクラスを付けると、スライドが確実に再生される
+          header.classList.add('menu-is-open');
+          (menu.querySelector('[aria-current]') || menu.querySelector('a')).focus({ preventScroll: true });
+        } else {
+          header.classList.remove('menu-is-open');
+          closeTimer = setTimeout(() => (menu.hidden = true), reduce.matches ? 0 : 420);
+          document.documentElement.style.removeProperty('--scrollbar');
+        }
       };
       btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
-      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); btn.focus(); } });
-      window.addEventListener('resize', () => { if (window.innerWidth > 1180) setMenu(false); });
+      backdrop.addEventListener('click', () => setMenu(false));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', e => {
+        if (!header.classList.contains('menu-is-open')) return;
+        if (e.key === 'Escape') { setMenu(false); btn.focus(); }
+        if (e.key === 'Tab') { // メニューとボタンの間だけでフォーカスを回す
+          const f = [btn, ...menu.querySelectorAll('a')], i = f.indexOf(document.activeElement);
+          if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+        }
+      });
+      window.addEventListener('pageshow', e => { if (e.persisted) setMenu(false); }); // 「戻る」で開いたまま復元されないように
+
+      // スクロールしたらヘッダーを小さく・すりガラス風に
+      // （クラスの付け外しだけなので軽い。状態が変わったときだけDOMに触れる）
+      let scrolled = null;
+      const onScroll = () => {
+        const now = window.scrollY > 24;
+        if (now !== scrolled) header.classList.toggle('is-scrolled', (scrolled = now));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     }
 
     // フッター（SNSリンク付き）
