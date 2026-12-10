@@ -7,28 +7,54 @@
     "description": "SOPHIA UNIVERSITY のロゴを背負って走る部車のNDロードスター。練習も大会も、この1台と一緒です。",
     "cover": "images/gallery/club-cars/nd-roadster.jpg",
     "photos": [
-      { "src": "images/gallery/club-cars/nd-roadster.jpg", "caption": "テントの下で出走を待つ部車のNDロードスター", "author": "SUMC" }
+      {
+        "src": "images/gallery/club-cars/nd-roadster.jpg",
+        "caption": "テントの下で出走を待つ部車のNDロードスター",
+        "author": "SUMC"
+      }
     ]
   },
   {
     "id": "2026-formula-gymkhana-rd2",
-    "draft": true,
     "title": "フォーミュラジムカーナ2026 Rd.2 富士",
     "date": "2026-08-23",
     "category": "Competition",
-    "description": "富士スピードウェイで行われた予選会Rd.2。GR86（AT）で3名の合計タイムを競い、トップで決勝ラウンドへ。",
+    "description": "富士スピードウェイで行われた予選会Rd.2。GR86（AT）で3名の合計タイムを競うFGクラスで優勝し、女子クラスでも2位・3位に入賞しました。",
     "articleId": "2026-formula-gymkhana-rd2",
-    "photoFolder": { "path": "images/gallery/2026-formula-gymkhana-rd2", "count": 0, "ext": "jpg" }
+    "cover": "images/gallery/2026-formula-gymkhana-rd2/fg-team.jpg",
+    "photos": [
+      {
+        "src": "images/gallery/2026-formula-gymkhana-rd2/fg-team.jpg",
+        "caption": "FGクラス優勝を果たした3名のドライバー",
+        "author": "SUMC"
+      },
+      {
+        "src": "images/gallery/2026-formula-gymkhana-rd2/fg-podium.jpg",
+        "caption": "FGクラスの表彰式。上智大学が表彰台の中央に",
+        "author": "SUMC"
+      },
+      {
+        "src": "images/gallery/2026-formula-gymkhana-rd2/fg-ladies.jpg",
+        "caption": "女子クラスの表彰式。上智大学から2位・3位に入賞",
+        "author": "SUMC"
+      }
+    ]
   },
   {
     "id": "2026-all-japan-student",
-    "draft": true,
     "title": "全日本学生ジムカーナ選手権2026",
     "date": "2026-10-07",
     "category": "Competition",
-    "description": "男女の個人・団体の四冠を達成した大会遠征。",
+    "description": "男子・女子の個人・団体すべてで優勝し、四冠を達成した大会遠征。",
     "articleId": "2026-all-japan-student",
-    "photoFolder": { "path": "images/gallery/2026-all-japan-student", "count": 0, "ext": "jpg" }
+    "cover": "images/gallery/2026-all-japan-student/all-japan-champions.jpg",
+    "photos": [
+      {
+        "src": "images/gallery/2026-all-japan-student/all-japan-champions.jpg",
+        "caption": "表彰式でトロフィーを手にした上智大学の部員たち",
+        "author": "SUMC"
+      }
+    ]
   },
   {
     "id": "2026-kanto-rookie",
@@ -38,7 +64,11 @@
     "category": "Competition",
     "description": "富士スピードウェイ ジムカーナコースで行われた新人戦。AT・ノーサイドクラスで霜出左近が優勝。",
     "articleId": "2026-kanto-rookie",
-    "photoFolder": { "path": "images/gallery/2026-kanto-rookie", "count": 0, "ext": "jpg" }
+    "photoFolder": {
+      "path": "images/gallery/2026-kanto-rookie",
+      "count": 0,
+      "ext": "jpg"
+    }
   },
   {
     "id": "gymkhana-practice",
@@ -48,7 +78,11 @@
     "category": "Practice",
     "description": "パイロンで作ったコースを何本も走り込む、いつもの練習会の風景。",
     "articleId": "what-is-gymkhana",
-    "photoFolder": { "path": "images/gallery/gymkhana-practice", "count": 0, "ext": "jpg" }
+    "photoFolder": {
+      "path": "images/gallery/gymkhana-practice",
+      "count": 0,
+      "ext": "jpg"
+    }
   },
   {
     "id": "maintenance",
@@ -58,7 +92,11 @@
     "category": "Maintenance",
     "description": "部車の整備は自分たちの手で。オイル交換から本格的な作業まで。",
     "articleId": "what-you-can-do",
-    "photoFolder": { "path": "images/gallery/maintenance", "count": 0, "ext": "jpg" }
+    "photoFolder": {
+      "path": "images/gallery/maintenance",
+      "count": 0,
+      "ext": "jpg"
+    }
   },
   {
     "id": "shinkan",
@@ -68,6 +106,10 @@
     "category": "Event",
     "description": "活動に来てくれた新入生と、部車を囲んで。",
     "articleId": "sumc-recruiting",
-    "photoFolder": { "path": "images/gallery/shinkan", "count": 0, "ext": "jpg" }
+    "photoFolder": {
+      "path": "images/gallery/shinkan",
+      "count": 0,
+      "ext": "jpg"
+    }
   }
 ]

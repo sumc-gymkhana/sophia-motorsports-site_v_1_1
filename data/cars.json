@@ -1,4 +1,35 @@
 [
-  {"name":"Mazda Roadstar","nickname":"ND","year":"2018","category":"Gymkhana","image":"images/cars/roadster.jpg","description":"練習用車両"},
-  {"name":"Suzuki Swift Sport","nickname":"ZC33S","year":"2019","category":"Gymkhana","image":"images/cars/swift.jpg","description":"大会用車両。軽量でコーナリング性能が高い。"}
+  {
+    "name": "Mazda Roadster",
+    "nickname": "ND",
+    "year": "2018",
+    "engine": "1.5L",
+    "category": "練習・競技",
+    "image": "images/gallery/club-cars/nd-roadster.jpg",
+    "description": "軽量なFRのオープンスポーツ。SOPHIA UNIVERSITY のロゴを背負い、練習会でも大会でも走るSUMCの主力車両です。"
+  },
+  {
+    "name": "Mitsubishi Colt",
+    "nickname": "コルト",
+    "engine": "1.3L NA",
+    "category": "練習",
+    "image": "images/cars/colt.jpg",
+    "description": "1.3LのNAエンジンを積んだコンパクトハッチ。パワーに頼らず走らせる車なので、ブレーキングや荷重移動といったジムカーナの基本を身につけるのにぴったりの1台です。"
+  },
+  {
+    "name": "Mazda Demio",
+    "nickname": "デミオ",
+    "engine": "1.5L",
+    "category": "練習",
+    "image": "images/cars/demio.jpg",
+    "description": "1.5Lエンジンのコンパクトハッチ。足まわりやホイールなど、部員の手で競技向けに仕上げてきました。扱いやすく、初めての練習走行にも使っています。"
+  },
+  {
+    "name": "Honda Fit",
+    "nickname": "フィット",
+    "engine": "1.3L",
+    "category": "練習",
+    "image": "images/cars/fit.jpg",
+    "description": "1.3Lエンジンのコンパクトハッチ。目を引く赤いボディが目印です。整備や練習を通じて、部員みんなで大切に乗り継いでいる部車です。"
+  }
 ]

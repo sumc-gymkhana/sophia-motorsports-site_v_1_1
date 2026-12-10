@@ -1,6 +1,6 @@
 {
   "note": "tools/build.py が自動作成。手で編集しないでください。",
-  "builtAt": "2026-11-30",
+  "builtAt": "2026-12-11",
   "news": [
     "season-2025",
     "2025-formula-gymkhana-rd2",
@@ -19,7 +19,9 @@
     "sumc-recruiting"
   ],
   "gallery": [
-    "club-cars"
+    "club-cars",
+    "2026-formula-gymkhana-rd2",
+    "2026-all-japan-student"
   ],
   "track-event": []
 }
