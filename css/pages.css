@@ -1,4 +1,4 @@
-/* pages.css — about.html「もっとSUMCを知る」・contact-visit.html 用の追加スタイル
+/* pages.css — about.html（部の概要）・contact-visit.html 用の追加スタイル
    色・カード・ホバーは style.css の feature-card / sns-card をそのまま利用 */
 
 /* About：サイトナビゲーション（トップと同じ feature-card のデザイン） */
@@ -29,3 +29,22 @@
 .join-flow-title{margin:0 0 20px;font-size:24px;letter-spacing:-.03em}
 .join-flow .check-list{margin-top:0}
 .contact-form{align-self:start}
+
+/* About：部の数字と活動概要カード */
+.stats{margin:56px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid rgba(21,20,22,.12)}
+.stats>div{padding:32px 24px;border-right:1px solid rgba(21,20,22,.12)}
+.stats>div:first-child{padding-left:0}
+.stats>div:last-child{border-right:0}
+.stats dt{margin-bottom:8px;color:var(--color-muted);font-size:13px;font-weight:600;letter-spacing:.08em}
+.stats dd{margin:0;color:var(--color-brand);font-size:clamp(40px,5vw,64px);font-weight:700;line-height:1.1;letter-spacing:-.04em}
+.stats dd small{margin-inline:3px;font-size:.45em;font-weight:600}
+.profile-grid{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.profile-card{display:flex;flex-direction:column;padding:32px;background:var(--color-surface);border:1px solid rgba(21,20,22,.08);border-radius:var(--radius-card)}
+.profile-card h3{margin:40px 0 8px;color:var(--color-muted);font-size:13px;font-weight:600;letter-spacing:.08em}
+.profile-main{margin:0;font-size:24px;font-weight:700;line-height:1.4;letter-spacing:-.03em}
+.profile-list{margin:16px 0 0;padding:16px 0 0;list-style:none;border-top:1px solid rgba(21,20,22,.1);color:var(--color-muted);font-size:14px;line-height:1.9}
+.profile-list strong{color:var(--color-ink)}
+.profile-tags{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.profile-tags li{padding:6px 14px;color:var(--color-brand);background:var(--color-brand-soft);border-radius:var(--radius-button);font-size:14px;font-weight:600}
+@media(max-width:1024px){.profile-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:767px){.stats{margin-top:40px}.stats>div{padding:20px 12px}.stats dt{font-size:11px}.stats dd{font-size:32px}.profile-grid{grid-template-columns:1fr}.profile-card{padding:24px}.profile-card h3{margin-top:28px}}
